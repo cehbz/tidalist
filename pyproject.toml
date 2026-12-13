@@ -9,7 +9,6 @@ description = "Curate a platform-agnostic golden playlist of recordings, then re
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "beautifulsoup4>=4.12.0",
     "pyyaml>=6.0",
     "tidalapi>=0.7.0",
 ]
