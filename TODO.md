@@ -39,6 +39,8 @@ The four 2026-07-03 mechanisms (fold, credit variants, anchor generation, VA sur
 - [ ] Normalize the `match{}` grammar: `find-by-attributes` omits `year_match` when no window; `find-album` emits `null`. Pick one.
 - [ ] `TidalPlatform.playlist_tracks` termination assumes a firm 100-item server page; a mid-list short page would truncate silently.
 - [ ] `sync --apply` mid-failure output carries neither the DRY RUN banner nor the "applied." tail — print the plan after applying, or an explicit failure marker.
+- [ ] Python and Go disagree on credit roles: Python's performer matching (`Recording.performs`, `fidelity.recording_artist_match`) looks only for role `performer`, which `materialize-golden` never writes (it writes `artist`, `soloist` and the rest of the Go vocabulary). On Go-produced golden files performer matching presumably falls back to the artist string (inferred from reading, not tested).
+- [ ] The default mirror path, a local volume name, is hard-coded in `cmd/tidalist/main.go` and `src/tidalist/config.py` in this public repo; take it from the config file instead.
 
 ### Go catalog — follow-ups
 - [ ] `--credit` collapses a name to one artist (`resolveArtistID`: exact name/alias, then FTS rank, then lowest id), so a homonym-heavy name binds to the wrong artist and the search finds nothing ("Desire", "DAF": 2 of 44 items on the play-party run). Candidate: keep the homonym set and let title ∧ credit select.
