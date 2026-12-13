@@ -83,3 +83,10 @@ The items below predate the redesign — they describe the current Python pipeli
 
 - [ ] Golden JSON back-compat reader (`traits` else legacy `secondary_types`) — only if external pre-`ReleaseTrait` golden files need to load.
 - [ ] Integration test for the recording `resolve`/`emit` realize path. (The MB/Discogs HTTP-shape tests are obsolete; the mirrors have their own live tests.)
+
+## Docs
+
+- [ ] Remix handling is unsettled: DESIGN.md (Model: Recording) says curate stores the candidate renderings when rendering markers are requested, and the KB's decision is that curate normalizes take-preserving remixes to the root original, but nothing outside tests sets `core.Recording.Rendering`/`Renderings` and nothing normalizes remixes. Decide the behavior, then align DESIGN.md or the code.
+- [ ] INTERPRET.md defines the intent schema by pointing at the gitignored `docs/superpowers/specs/2026-06-28-cli-grammar-intent-schema-design.md` §3, so the public repo doesn't carry the format.
+- [ ] `.gitignore`'s comment on `docs/superpowers/` ("durable content lives in the KB / TODO.md") and this file's header ("architecture/design in `docs/superpowers/`") predate DESIGN.md, which now holds the model.
+- [ ] The Redesign section's "The full pipeline runs end-to-end unattended" contradicts INTERPRET.md Pass 1, which presents the structure reading for confirmation before extracting.
