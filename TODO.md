@@ -45,7 +45,6 @@ The four 2026-07-03 mechanisms (fold, credit variants, anchor generation, VA sur
 ### Go catalog — follow-ups
 - [2 med, rated 2026-12-23] `--credit` collapses a name to one artist (`resolveArtistID`: exact name/alias, then FTS rank, then lowest id), so a homonym-heavy name binds to the wrong artist and the search finds nothing ("Desire", "DAF": 2 of 44 items on the play-party run). Candidate: keep the homonym set and let title ∧ credit select.
 - [1 med, rated 2026-12-23] `TracklistByReleaseGroup` returns the tracklist of whichever release `canonical_musicbrainz_data` names for the group's first recording, unconstrained to the group: a single resolves to its album or a box set (This Corrosion → Floodland, Pursuit → Aleph, Bela Lugosi's Dead → the Mask omnibus). Feeds `EditionFacet`'s tracklist overlap; unmeasured on album entries.
-- [1 sm, rated 2026-12-23] **Discogs mirror rebuild must re-run the full ANALYZE (stat4)** or the unpinned `dc.track` queries regress to the idx_track_parent walk (~6 min): the 2026-07-03 stat4 experiment landed histograms on the live mirror and the pins were dropped (`tracksFor`, `track_count`); the durable writer step belongs in the cehbz/discogs importer (its repo TODO); tidalist's `//go:build integration` latency gates are the regression guard.
 
 The items below predate the redesign — they describe the current Python pipeline (replaced slice-by-slice); several are real requirements the Go version must carry.
 
