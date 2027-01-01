@@ -656,7 +656,7 @@ type dcCredit struct {
 func (m *MirrorDB) tracksFor(releaseIDs []int64) (map[int64][]dcTrack, error) {
 	in, args := intInClause(releaseIDs)
 	// The mirror carries full-ANALYZE stat1 + stat4 histograms (since 2026-07-03),
-	// which express idx_track_parent's NULL bucket (~120M of 178M rows), so the
+	// which express idx_track_parent's NULL bucket (~171M of 178M rows), so the
 	// planner drives idx_track_release unpinned. A mirror rebuilt without that
 	// ANALYZE step regresses to an idx_track_parent walk (~6 min for 16 releases);
 	// the integration latency tests guard the plan.
