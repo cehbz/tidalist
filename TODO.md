@@ -4,7 +4,7 @@ Active work only. Completed work is in git history; architecture/design in `docs
 
 ## Redesign (2026-06): intent → curate → render, Go reimplementation
 
-Specs (gitignored): `docs/superpowers/specs/2026-06-28-intent-curate-render-design.md` (overall) + `2026-06-28-cli-grammar-intent-schema-design.md` (CLI grammar + intent markdown). Work is on the unmerged `slice1-credit-set-model` branch (git log is the record). The full pipeline runs end-to-end unattended (2026-07-02 measured run: `docs/superpowers/runs/2026-07-02-scaruffi-e2e/RUN.md`). **Slices 1–6 complete** (render rename, `diff`/`sync` productized dry-run-validated live, descriptor discovery 4A+4B shipped 2026-07-03).
+Specs (gitignored): `docs/superpowers/specs/2026-06-28-intent-curate-render-design.md` (overall) + `2026-06-28-cli-grammar-intent-schema-design.md` (CLI grammar + intent markdown). The full pipeline runs end-to-end unattended (2026-07-02 measured run: `docs/superpowers/runs/2026-07-02-scaruffi-e2e/RUN.md`). **Slices 1–6 complete** (render rename, `diff`/`sync` productized dry-run-validated live, descriptor discovery 4A+4B shipped 2026-07-03).
 
 - [5 sm, rated 2026-12-23] Apply the Scaruffi sync plan: `tidalist sync … --apply` (additive; 1,972 additions, 0 removals; from the 2026-07-04 full re-render with the shipped render mechanisms — `docs/superpowers/runs/2026-07-04-render-search-quality/delta-final.json` supersedes the 2026-07-03 1,715-addition plan) — user decision, not agent-initiated.
 
